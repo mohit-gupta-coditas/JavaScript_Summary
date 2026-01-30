@@ -1,0 +1,185 @@
+--------------------------------------------
+SECTION 1) GETTING STARTED WITH JAVASCRIPT |
+--------------------------------------------
+
+• JavaScript is a programming language, was designed initially add interactive features to website but now it can do much much more.
+
+• It allows the modification of HTML and CSS , updating the user interface dynamically.
+
+• The JavaScript Engine is a componet of web browser responsibe for interpreting and executing JavaScript code.
+
+• Notable JavaScript engines are V8 in Chrome, SpiderMonkey in FireFox and JavaScriptCore in Safari.
+
+• JavaScript that is used for adding fuctionality to webpages serves as a client-side language, where as Node.js a JavaScript runtime enviroment acts as a popular server-side usecase of JavaScript.
+
+• Initially JavaScript engines were implemented as interpreters, however, modern ones are commonly implemented as just-in-time compilers.
+
+• JavaScript was developed by Brendan Eich, in 1995.
+
+• TC39 came up with ECMA-262, establishing a standard for defining a new scripting language called ECMAScript.
+
+• Following that, the International Organization for Standardization and International Electrotechnical Commissions (ISO/IEC) adopted ECMAScript (ISO/IEC-16262).
+
+-------------------------
+SECTION 2) FUNDAMENTALS |
+-------------------------
+
+SYNTAX
+______
+
+  • Whitespaces : refer to characters that provide the space between other characters.
+
+  • Statements : It is a piece of code that either declares a variable or instructs the JavaScript engine to perform a task. A simple statement always ends with a (;)[semicolon].
+
+  • Blocks : A block is a sequence of zero or more simple statements. A block is usually denoted by ({})[pair of curly brackets].
+
+  • Identifiers : An identifier is a name you choose for variables, parameters, functions or clases.
+
+  • Comments : These allow you to include notes or hints in your code. JavaScript engine ignores the comments.
+	• Single-line comment : used for commenting a single line (//).
+	• Multi-line comment : used for commenting multiple lines (/* */).
+
+  • Expressions : It is a piece of code that evaluates to a value.
+	For Eg. 2+3 will equal to 3
+
+  • Keywords & Reserved words : It is a list of words that have a specific use. Reserved words cannot be used as Identifiers.
+	For Eg. break, case, function, if, return, etc.
+
+VARIABLES 
+_________
+
+  • A variable is a label that references a value like a number or string. Before using a variable, you need to declare it.
+
+  • Variable names are case-sensitive. This means that the message and Message are different variables.
+
+  • Variable names can only contain letters, numbers, underscores, or dollar signs and cannot contain spaces. Also, variable names must begin with a letter, an underscore (_) or a dollar sign ($).
+
+  • Variable names cannot use the reserved words.
+
+  • We can use var, let or const to create a variable.
+
+  • Starting from ES6, let is prefered than var to declare a keyword.
+
+  Eg. let name;       // initializing a variable
+      name = 'Mohit'; // declaring a variable
+
+  • JavaScript allows you to declare two or more variables using a single statement.
+  
+  Eg. let message = 'Hello', counter = 100;
+	
+  • After declaring or intializing a variable, you can change it's value by setting a different value.
+
+  • Undefined Variable : It is a variable that has been declared but has not been initialized with value.
+
+  Eg. let message;
+      console.log(message); // undefined
+
+  • Undeclared Variable : It is a variable that has not been declared.
+
+  Eg. console.log(counter) // ReferenceError: counter is not defined
+
+  • Constants : A constant holds a value that doesn't change. To declare a constant, you use the const keyword. Once constant are defined, you cannot change them. A major convention is that we usually declare constants in UPPERCASE.
+
+  Eg. const PORT = 3000;
+      PORT = 2; // TypeError: Assignment to constant variable.
+
+DATA-TYPES
+__________
+
+  • JavaScript Primitive Data Types : 
+	
+	• null : It is used when a variable had a value but it was removed, showing that now it does not have any value.
+
+	Eg. let name = null;
+
+	• undefined : It is used when a variable is declared but not initialized.
+	
+	Eg. let name;
+
+	• boolean : It contains one of the two value, either true or false.
+	Eg. let isPrime = true;
+
+	• number : represents both integer and floating-point numbers. NaN which stands for Not A Number is a special numeric value that indicates not a number, but returning typeof NaN we get number.
+	
+	Eg. let age = 22;
+	    let percentage = 87.31;
+	    console.log('a'/2)      // NaN
+
+	• bigint : it represent the whole numbers that are larger than 2^53 – 1.
+	
+	Eg. let pageView = 9007199254740991n;
+
+	• string : It is a sequence of zero or more characters. A string literal begins and ends with either a single or double quote (') or (").
+
+	Eg. let greeting = 'Hi';
+	    let message = "Bye"; 
+
+	• symbol : new primitive type in ES6. Unlike other types, the symbol does not have a literal form.
+
+	Eg. let s1 = Symbol();
+
+  • JavaScript Complex Data Types :
+
+	• object : A collection of properties, functions. Contains key-value pairs.
+
+	Eg. let address = {
+		name: 'Mohit Gupta',
+		email: 'mohit.gupta@gmail.com',
+		address: {
+		    city: 'Pune',
+		    state: 'Maharastra',
+		    country: 'India'
+		}
+	    }
+
+	We can also have nested objects (object inside an object). We can access properties in object using dot (.) or square brackets ([]).
+
+	Eg. console.log(address.name);    // Mohit Gupta
+	    console.log(address[email]);  // mohit.gupta@gmail.com
+
+
+NUMBER 
+______
+
+  • Decimal : base 10 numbers                                                 [0,1,2,3,4,5,6,7,8,9]
+
+	For very big values that even bigint does not store we can use  e-notation in the value.
+
+  • Octal : base 8 elements                                                   [0,1,2,3,4,5,6,7]
+	
+	Octal will start with 0o....
+
+  • Hexadecimal : base 16                                                     [0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f]
+
+	Hexadecimal Numbers start with 0x...
+
+  • Floating Point : digits after decimal                                     [9.22, 1.23]
+
+  • Big Integers : values that are too big can be stored using n at the end   [19234879274927942n]
+
+
+NUMERIC SEPERATORS 
+__________________
+
+  • It allows us to create a visual seperator between group of digits by using underscores ( _ ).
+
+  • Numbers : Eg let budget = 1000000000;
+		 let budget = 1_000_000_000
+
+
+BINARY AND OCTAL LITERALS
+_________________________
+
+  • Octal Literals : We use 0o.. followed by numbers between 0 and 7.
+
+  • Binary Literals : We use 0b.. followed by numbers between 0 and 1.
+
+
+OBJECTS 
+_______
+
+  • To access objects we use (.) operators.            Eg. console.log(address.city);
+  
+  • Another way to use objects is ([]) operators.      Eg. console.log(address['city']);
+
+  • We can also modify the properties using the keys   Eg. address[city] = 'Pune'

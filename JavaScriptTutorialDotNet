@@ -2,6 +2,7 @@
 SECTION 1) GETTING STARTED WITH JAVASCRIPT |
 --------------------------------------------
 
+
 • JavaScript is a programming language, was designed initially add interactive features to website but now it can do much much more.
 
 • It allows the modification of HTML and CSS , updating the user interface dynamically.
@@ -20,9 +21,11 @@ SECTION 1) GETTING STARTED WITH JAVASCRIPT |
 
 • Following that, the International Organization for Standardization and International Electrotechnical Commissions (ISO/IEC) adopted ECMAScript (ISO/IEC-16262).
 
+
 -------------------------
 SECTION 2) FUNDAMENTALS |
 -------------------------
+
 
 SYNTAX
 ______
@@ -178,8 +181,1287 @@ _________________________
 OBJECTS 
 _______
 
-  • To access objects we use (.) operators.            Eg. console.log(address.city);
+  • To access objects we use (.) operators.                               Eg. console.log(address.city);
   
-  • Another way to use objects is ([]) operators.      Eg. console.log(address['city']);
+  • Another way to use objects is ([]) operators.                         Eg. console.log(address['city']);
 
-  • We can also modify the properties using the keys   Eg. address[city] = 'Pune'
+  • We can also modify the properties using the keys                      Eg. address[city] = 'Pune';
+
+  • We can delete properties in objects by using the delete keyword.      Eg. delete address.city;
+
+  • We can check if a property exists in object by using in keyword.      Eg. property_name in object_name
+
+
+PRIMITIVE VS REFERENCE VALUES 
+_____________________________
+
+  • Primitive Values are atomic piece of data, whereas reference values are object that can contain multiple values.
+
+  • Static Data is a data that is fixed at compile time.
+  
+	• primitive values
+
+	• reference values that refer to an object
+
+  • Static data has a size that does not change hence, the JavaScript engine allocates a fixed amount of memory and stores it in stack.
+
+  • JavaScript stores objects, and functions on the heap.
+
+  • JavaScript Engine does not allocate fixed amount of memory for these objects, instead it keeps allocating more space as required.
+
+  • Copying a primitive value from one variable to another creates a separate value copy, meaning that changing the value in one variable does not affect the other.
+
+  • Copying a reference from one variable to another creates a reference so that two variables refer to the same object. This means that changing the object via one variable reflects in another variable.
+
+
+JAVASCRIPT ARRAYS
+_________________
+
+  • Arrays is an ordered list of values. Each value is called an element specified by an index.
+
+  • Arrays is JavaScript can hold mixed values, their size is dynamic.
+
+	Eg. let marks = [55, 67, 83, 69, 90];
+
+  • To access an element in an array, we use ([]) square brackets.
+
+	Eg. console.log(marks[2]);     // 83 will be printed.
+
+  • To get the array size there is a length property in array 
+
+	Eg. console.log(marks);                         // 5 will be printed.
+
+  • BASIC OPERATIONS ON ARRAY :
+
+	• Appending an element to array : array.push(element);
+		
+		Eg. marks.push(45);                     // 45 will be appended to the last
+
+	• Appending at the beginning of the array : array.unshift(element);
+
+		Eg. marks.unshift(72);                  // 72 will be appended at the start
+
+	• Remove element from the end of the array : array.pop();
+
+		Eg. marks.pop();                        // will remove and return the last element 90
+
+	• Remove an element from beginning of an array : array.shift();
+
+		Eg. marks.shift()                       // will remove and return the first element 55
+
+	• Finding an index of an element in the array : array.indexOf(element);
+
+		Eg. marks.indexOf(55)                   // will return the index of element 0
+
+	• To check if a value is array : Array.isArray(array_name);
+
+		Eg. console.log(Array.isArray(marks));  // this will return true as marks is an array;
+
+
+----------------------
+SECTION 3) OPERATORS |
+----------------------
+
+
+ARITHMETIC OPERATORS
+____________________
+
+-------------------------------------------
+OPERATORS           |         SIGNS       |
+-------------------------------------------
+ADDITION	    |	       +	  |
+-------------------------------------------
+SUBTRACTION         |          -          |
+-------------------------------------------
+MULTIPLICATION      |          *          |
+-------------------------------------------
+DIVISION            |          /          |
+-------------------------------------------
+
+	• Addition : returns the sum of two numbers 
+	
+		Eg. console.log(10+2);           // 2
+
+		* For strings : 
+			
+			• If both values are string it will work as concatenation operator.
+				Eg. console.log('mohit' + ' gupta');        // mohit gupta
+
+			• If only one value is string and other is number , it will implicitly convert number to string.
+
+				Eg. console.log('10' + 2);                  // 102
+
+-------------------------------------------------------------------------------------------
+First Value  |	Second Value  |	  Result    |	             Explanation                  |
+-------------------------------------------------------------------------------------------
+NaN	     |                |    NaN	    |  If either value is NaN, the result is NaN  |
+-------------------------------------------------------------------------------------------
+Infinity     |	 Infinity     |	   Infinity |  Infinity + Infinity = Infinity             |
+-------------------------------------------------------------------------------------------
+-Infinity    |	-Infinity     |	  -Infinity | -Infinity + ( -Infinity) = – Infinity       |
+-------------------------------------------------------------------------------------------
+Infinity     |	-Infinity     |	   NaN	    |  Infinity + -Infinity = NaN                 |
+-------------------------------------------------------------------------------------------
++0	     |  +0	      |    +0	    |  +0 + (+0) = +0                             |
+-------------------------------------------------------------------------------------------
+-0	     |  +0	      |    +0	    |  -0 + (+0) = +0                             |
+-------------------------------------------------------------------------------------------
+-0	     |  -0	      |    -0	    |  -0 + (-0) = -0                             |
+-------------------------------------------------------------------------------------------
+
+	• Subtraction : subtracts one number from another
+		
+		Eg. console.log(10-4);           // 6
+
+		* If a value is NaN , null or undefined , this will convert it into a number then do the subraction
+
+-------------------------------------------------------------------------------------------
+First Value  |	Second Value  |	  Result    |	             Explanation                  |
+-------------------------------------------------------------------------------------------
+NaN	     |                |    NaN	    |  If either value is NaN, the result is NaN  |
+-------------------------------------------------------------------------------------------
+Infinity     |	 Infinity     |	   Infinity |  Infinity - Infinity = NaN                  |
+-------------------------------------------------------------------------------------------
+-Infinity    |	-Infinity     |	  -Infinity | -Infinity - ( -Infinity) = NaN              |
+-------------------------------------------------------------------------------------------
+Infinity     |	-Infinity     |	   Infinity |  Infinity                                   |
+-------------------------------------------------------------------------------------------
++0	     |  +0	      |    +0	    |  +0 - (+0) = 0                              |
+-------------------------------------------------------------------------------------------
++0	     |  -0	      |    -0	    |  -0 - (-0) = 0                              |
+-------------------------------------------------------------------------------------------
+-0	     |  -0	      |    +0	    |  -0 - (-0) = 0                              |
+-------------------------------------------------------------------------------------------
+
+	• Multiplication : it will multiply two values and return the result.
+
+		Eg. console.log(10*2);           // 20
+	
+-------------------------------------------------------------------------------------------
+First Value  |	Second Value  |	  Result    |	             Explanation                  |
+-------------------------------------------------------------------------------------------
+NaN	     |                |    NaN	    |  If either value is NaN, the result is NaN  |
+-------------------------------------------------------------------------------------------
+Infinity     |	 0            |	   NaN      |  Infinity * 0 = NaN                         |
+-------------------------------------------------------------------------------------------
+-Infinity    |	 +ve Number   |	  Infinity  | -Infinity * 100 = -Infinity                 |
+-------------------------------------------------------------------------------------------
+Infinity     |	 -ve Number   |	 -Infinity  |  Infinity * (-100) = -Infinity              |
+-------------------------------------------------------------------------------------------
+Infinity     |   Infinity     |   Infinity  |  Infinity * Infinity = Infinity             |
+-------------------------------------------------------------------------------------------
+
+	• Division : divides the first value by the second one and returns the result.
+
+		Eg. console.log(21/10)           // 2.1
+
+-------------------------------------------------------------------------------------------
+First Value  |	Second Value  |	  Result    |	             Explanation                  |
+-------------------------------------------------------------------------------------------
+NaN	     |                |    NaN	    |  If either value is NaN, the result is NaN  |
+-------------------------------------------------------------------------------------------
+A Number     |	 0            |	  Infinity  |  1/0 = Infinity                             |
+-------------------------------------------------------------------------------------------
+Infinity     |	 Infinity     |	   NaN      |  Infinity/Infinity = NaN                    |
+-------------------------------------------------------------------------------------------
+0            |   0            |    NaN      |  0/0 = NaN                                  |
+-------------------------------------------------------------------------------------------
+Infinity     |	 +ve Number   |	  Infinity  |  Infinity / 2 = Infinity                    |
+-------------------------------------------------------------------------------------------
+Infinity     |   -ve Number   |  -Infinity  |  Infinity / 2 = -Infinity                   |
+-------------------------------------------------------------------------------------------
+
+	• USING JAVASCRIPT OPERATORS WITH OBJECTS : 
+
+		• If we use arithmetic operators with objects , JavaScript engine will call the valueOf() method of the object to get the value.
+
+		• If valueOf() method does not exist it will call the toString() method to get value for calculation.
+
+
+REMAINDER OPERATOR 
+__________________
+
+	• JavaScript uses '%' to  represent the remainder operator, it returns the remainder left over when one value is divided by another value.
+
+		Eg. console.log(5%2);           // 1
+
+	• Equation for remainder : divident = divisor * quotient + remainder
+
+	• REMAINDER OPERATOR vs MODULO OPERATOR
+
+		• In JavaScript remainder operator is not the modulos operator.
+
+		• If the division and divisor have the same sign, the remainder and modulo operators return the same result. 
+
+                • Otherwise, they return different results.
+
+ 			Eg. const mod = (dividend, divisor) => ((dividend % divisor) + divisor) % divisor;
+
+			    // dividen and divisor have the same sign
+			    console.log('remainder:', 5 % 3);    // 2
+			    console.log('modulo:', mod(5, 3));   // 2
+
+			    // dividen and divisor have the different signs
+			    console.log('remainder:', -5 % 3); // -2
+			    console.log('modulo:', mod(-5, 3)); // 1
+
+ASSIGNMENT OPERTOR 
+__________________
+
+	• Assignment operator is use to assign a value to a variable.
+
+	• It is represented by '=' operator.
+
+		Eg. let name = 'Mohit'; 
+		    let age = 22;
+
+------------------------------------------------------------------------------------------------------
+Operator  |	Meaning	     |	Description                                                          |
+------------------------------------------------------------------------------------------------------
+a = b	  |     a = b	     |	Assigns the value of b to a.                                         |
+------------------------------------------------------------------------------------------------------
+a += b	  |     a = a + b    |	Assigns the result of a plus b to a.                                 |
+------------------------------------------------------------------------------------------------------
+a -= b	  |	a = a - b    |	Assigns the result of a minus b to a.                                |
+------------------------------------------------------------------------------------------------------
+a *= b	  |	a = a * b    |	Assigns the result of a times b to a.                                |
+------------------------------------------------------------------------------------------------------
+a /= b	  |	a = a / b    |	Assigns the result of a divided by b to a.                           |
+------------------------------------------------------------------------------------------------------
+a %= b	  |	a = a % b    |	Assigns the remainder of a and b to a                                |
+------------------------------------------------------------------------------------------------------
+a &=b	  |	a = a & b    |	Assigns the result of a AND b to a.                                  |
+------------------------------------------------------------------------------------------------------
+a |=b	  |	a = a | b    |	Assigns the result of a OR b to a.                                   |
+------------------------------------------------------------------------------------------------------
+a ^=b     |	a = a ^ b    |	Assigns the result of a XOR b to a.                                  |
+------------------------------------------------------------------------------------------------------
+a <<= b	  |	a = a << b   |	Assigns the result of a shifted left by b to a.                      |
+------------------------------------------------------------------------------------------------------
+a >>= b	  |	a = a >> b   |	Assigns the result of a shifted right (sign preserved) by b to a.    |
+------------------------------------------------------------------------------------------------------
+a >>>= b  |	a = a >>> b  |	Assigns the result of a shifted right by b to a.                     |
+------------------------------------------------------------------------------------------------------
+
+	• CHAINING JAVASCRIPT ASSIGNMENTS 
+
+		• If we want to assign single value to multiple variables, we can chain the assignment operator.
+
+			Eg. let a = 10, b = 20, c = 30;
+			    a = b = c;     // all three variables will contain 30 value.
+
+
+UNARY OPERATORS
+_______________
+
+	• Unary operators work on just one value.
+
+----------------------------------------------------------------------------------------
+Unary     |  	     Name	        |           Meaning                            |
+Operators |                             |                                              |
+----------------------------------------------------------------------------------------
++x        | Unary Plus	                |  Convert a value into a number               |
+----------------------------------------------------------------------------------------
+-x        | Unary Minus	                |  Convert a value into a number and negate it |
+----------------------------------------------------------------------------------------
+++x       | Increment Operator (Prefix)	|  Add one to the value                        |
+----------------------------------------------------------------------------------------
+--x       | Decrement Operator (Prefix)	|  Subtract one from the value                 |
+----------------------------------------------------------------------------------------
+x++       | Increment Operator (Postfix)|  Add one to the value                        |
+----------------------------------------------------------------------------------------
+x--       | Decrement Operator (Postfix)|  Subtract one from the value                 |
+----------------------------------------------------------------------------------------
+
+	• When we apply the + operator on a non-numeric value, it performs a number conversion.
+		
+		Eg. let num = '52';
+		    console.log(typeof +num);    // 'number'
+
+------------------------------------------------------------------------------------------------------
+Value	 |   Result										     |
+------------------------------------------------------------------------------------------------------
+boolean	 |  false to 0, true to 1								     |
+------------------------------------------------------------------------------------------------------
+string	 |  Convert the string value based on a set of specific rules				     |
+------------------------------------------------------------------------------------------------------
+object	 |   Call the valueOf() and/or toString() method to get the value to convert into a number   |
+------------------------------------------------------------------------------------------------------
+
+	• Prefix Operation : ++x will first increment the value of x and then perform the operation
+
+		Eg. let num = 5;
+		    console.log(++num);         // 6
+		    console.log(num);           // 6
+
+	• Postfix Operation : x++ will first evaluate the operation and then increment the value.
+
+		Eg. let num = 5;
+		    console.log(num++);         // 5
+		    console.log(num);           // 6
+
+COMPARISION OPERATOR
+____________________
+
+	• These operator compare two values and return a boolean value indicating if the comparision is true or not.
+
+--------------------------------------
+Operator  |	Meaning              |
+--------------------------------------
+<	  |  less than               |
+--------------------------------------
+>	  |  greater than            |
+--------------------------------------
+<=	  |  less than or equal to   |
+--------------------------------------
+>=	  |  greater than or equal to|
+--------------------------------------
+==	  |  equal to                |
+--------------------------------------
+!=	  |  not equal to            |
+--------------------------------------
+
+	• We can use it to compare number 
+		
+		Eg. console.log(10>20);                // false
+
+	• When we compare two string using these operators, JavaScript compares the character codes numerically one by one.
+
+		Eg. let fruit1 = 'apple';
+		    let fruit2 = 'banana';
+		    console.log(fruit1 > fruit2);      // false
+	
+	• When a number is compared with a non-numeric value, the non-numeric value is converted into a number and then compared.
+
+	• For object comparsion the valueOf() function or if it is not present then toString() function is used.
+
+	• For booleans, they are converted into values true into 1 and false into 0.
+
+	• In JavaScript, null equals to undefined.
+	
+		Eg. console.log(null == undefined);    // true
+
+	• If any of the values in comparision are NaN, the answer will always be false.
+
+STRICT EQUAL AND NOT STRICT EQUAL
+_________________________________
+
+---------------------------------
+Operator  |	Meaning         |
+---------------------------------
+===	  |   strict equal      |
+---------------------------------
+!==	  |   not strict equal  |
+---------------------------------
+
+	• strict equal to and strict not equal to operators behave similar to equal to and not equal to, but they dont convert the value before comparion.
+
+
+LOGICAL OPERATOR 
+________________
+
+	• Logical NOT Operator (!) : it negates the value, if the value is true it will make it false and vice versa.
+
+		Eg. console.log(!true);      // false
+
+		• If a is undefined, the result is true.
+
+		• If a is null, the result is true.
+
+		• If a is a number other than 0, the result is false.
+
+		• If a is NaN, the result is true.
+
+		• If a is an object, the result is false.
+
+		• If a is an empty string, the result is true. If a is a non-empty string, the result is false.
+
+		* Double Negation Operator (!!) : negate twice to convert a value to it's real boolean value.
+			
+			Eg. let value = 10;
+			    console.log(!!value);  // true
+
+	• Logical AND Operator (&&) : will return true only if both conditions are true.
+
+--------------------------
+a     |  b    | a && b   |
+--------------------------
+true  | true  | true     |
+--------------------------
+true  | false | false    |
+--------------------------
+false | true  | false    |
+--------------------------
+false | false | false    |
+--------------------------
+
+	* Short Circuit Evaluation : The && operator is short circuited and it will evalute the second value only if the first one doesn't determine	the value of the expression.
+		
+		Eg. let b = true;
+		    let result = b && (1 / 0);
+		    console.log(result);           // Infinity.
+
+	• We can make a chain of && operators which are evaluated from left to right.
+
+	• If result is false, stops and returns the original value.
+
+	• Logical OR Operator (||) : it needs only one true value to return true for entire expression.
+
+--------------------------
+a     | b     | a || b   |
+--------------------------
+true  | true  | true     |
+--------------------------
+true  | false | true     |
+--------------------------
+false | true  | true     |
+--------------------------
+false | false | false    |
+--------------------------
+
+	* this operator is also short-circuited and we can make do chaining 
+
+	• LOGICAL OPERATOR PRESEDENCE : when we use multiple logical operators in single expression, JS engine evaluates in specific order.
+	
+		Precedence is as Follows : 
+		
+			• LOGICAL NOT (!)
+			• LOGICAL AND (&&)
+			• LOGICAL OR (||)
+
+
+-----------------------------------
+SECTION 4) CONTROL FLOW STATEMENT |
+-----------------------------------
+
+
+IF STATEMENT
+____________
+
+	• If statement executes a block if a condition is satisfied.
+
+		Eg. if (age > 18) {
+			console.log("You are eligible to vote.");
+		    }
+
+	• If value is non-boolean, JavaScript coerce it to a boolean value by calling  Boolean.
+
+		Eg. if (age > 18) {
+			if(hasVoterId) {
+				console.log("You can vote");
+			}
+		    }
+
+	* We can avoid using nested if statements by chaining logical operator.
+
+IF ELSE STATEMENT
+_________________
+
+	• If we want to execute statements when a condition is false, we add on else with if.
+
+		Eg. if( condition ) {
+  			// ...
+		    } else { 
+  			// ...
+		    }
+	
+	
+IF ELSE IF STATEMENT
+____________________
+
+	• We can add else if statements in between if and else to check for mulitple conditions.
+
+	• Checks condition from top to bottom and executes the corresponding block if condition is true.
+	
+		Eg. if (condition1) {
+  			// ...
+		    } else if (condition2) {
+  			// ...
+		    } else if (condition3) {
+  			//...
+		    } else {
+  			//...
+		    }
+
+TERNARY OPERATOR	
+________________
+
+	•  Ternary Operator is a smaller way to write an if condition, if the condition is not complicated we can use ternary to save time writing code.
+		Eg. (age > 18) ? 'You can vote' : 'You cannot vote';
+
+	• If condition is true the first expression executes else the second one will execute.
+
+SWITCH CASE
+___________
+
+	• It is another way to do if else if statment, it takes an expression and compare with the different cases.
+
+	• It executes the statment associated with the corresponding case.
+
+		Eg. switch (expression) {
+   			case value1:
+        			statement1;
+       				break;
+    			case value2:
+        			statement2;
+        			break;
+    			case value3:
+        			statement3;
+        			break;
+    			default:
+        			statement;
+		    }
+
+	* It uses strict comparision to compare values.
+
+WHILE LOOP 
+__________
+
+	• This loops the execution of the code until the condition is true, when the condition becomes false the execution is stopped.
+
+		Eg. let count = 1;
+		    while (count < 10) {
+    			console.log(count);
+    			count +=2;
+		    }
+
+DO WHILE LOOP
+_____________
+
+	•  The functionality is the same as a normal while loop, but this loop will run at least once before checking the condition.
+
+		Eg. let count = 0;
+		    do {
+  			console.log(count);
+  			count++;
+		    } while (count < 5)
+
+FOR LOOP
+________
+
+	• Creates a loop with three optional expressions.
+
+		for (initializer; condition; iterator) {
+    			// statements
+		}
+
+		• 1) initializer : declare and initialize a local loop variable.
+
+		• 2) condition : it determines if the loop should execute another time based on a condition.
+
+		• 3) iterator : usually the iterator variable is incremented.
+
+		Eg. for (let i = 1; i < 5; i++) {
+  			console.log(i);
+		    }
+
+		* we can make a for loop without giving any expression.
+
+			Eg. let j = 1;
+			    for (;;) {
+				if (j > 10) {
+    				    break;
+ 				}
+  				console.log(j);
+  				j += 2;
+			    }
+
+BREAK
+_____
+
+	• The label statment : In JavaScript we can label a statement for later use.
+
+		Syntax :    label: statment;
+
+		Eg. outer: for (let i = 0; i < 5; i++) {
+    			console.log(i);
+		    }
+
+	• We now can use the break statement with the label to target which loop we want to break.
+
+	• As name suggest the keyword helps to break out of loop.
+
+		Eg. outer: for (let i = 0; i < 5; i++) {
+    			console.log(i);
+			if(i===3) {
+			    break outer;
+			}
+		    }
+
+	• Break can be used in any loop and normally used in switch statement.
+
+CONTINUE
+________
+
+	• This keyword is used to skip an iteration in a loop.
+
+		Eg. for (let i = 0; i < 10; i++) {
+  			if (i % 2 === 0) {
+    			    continue;
+  			}
+  			console.log(i);
+		    }
+
+COMMA OPERATOR 
+______________
+
+	• This operator takes two expressions, evaluates from left to right, and returns the value of the right expression.
+		
+		Eg. let x = 10;
+		    let y = (x++, x + 1);
+
+		    console.log(x, y);            // 11 12
+
+	• A usecase is that when you have multiple iterator variables in for loop, we use (,) comma operator to increment both values in single line.
+
+
+-----------------------
+SECTION 5) FUNCTIONS  |
+-----------------------
+
+
+FUNCTION INTRODUCTION
+_____________________
+
+	• To avoid repeating the code that is to be written again, we can wrap that piece of code in a function and call it whenever necessary.
+
+	• There are many Inbuild functions in JavaScript examples include parseInt(), toString(), log(), etc.
+
+	• To declare a function we use the function keyword.
+
+		Eg. function functionName(parameters) {
+    			// function body
+   			// ...
+		    }
+
+	• By convension we use camelCase for naming the function in JavaScript.
+
+	• A function can accept 0, one or multiple values.
+
+	• To call a function use the syntax : functionName(arguments);
+
+	• Parameters vs. Arguments
+		
+		• Parameters : When declaring a function we specify parameters.
+
+		• Arguments : We pass them when calling the function.
+
+	• Every function in JavaScript will return undefined unless you explicitly specify a value.
+
+	• Use 'return' keyword to return a value.
+
+		Eg. function add(a, b) {
+    			return a + b;
+		    }
+
+	• Function Hoisting : In JavaScript, we can use a fuction before declaring it. This is called function hoisting.
+
+		* JavaScript Engine physically moves function declaration to the top.
+
+	• The arguments Object : It behaves like an array, but not a instance of an array.
+		
+		* Used for storing variable number of argument and it also has an length keyword that gives no of arguments.
+
+FUNCTIONS ARE FIRST CLASS CITIZENS
+__________________________________
+
+	• Functions are first class citizens that means, we can treat functions as other types of values.
+
+		Eg. function add(a, b) {
+    			return a + b;
+		    }
+
+		    let sum = add;
+
+	• Now we have two ways to call the add function.
+
+		Eg. 1) console.log(add(10,20));        // 30
+
+		    2) console.log(sum(10,20));        // 30
+	
+	• Passing Function to Another Function : Since functions are values, we can pass them to another functions.
+
+		Eg. function average(a, b, fn){
+    			return fn(a, b) / 2;
+		    }
+
+		    console.log(average(10, 20, sum));         // 15;
+
+	• Since, functions are values we can return a function from anotehr function.
+
+		Eg. function compareBy(propertyName) {
+  			return function (a, b) {
+   			let x = a[propertyName],
+      			let y = b[propertyName];
+
+    			if (x > y) {
+      			    return 1;
+    			} else if (x < y) {
+      			    return -1;
+    			} else {
+      			    return 0;
+    			}
+  		      };
+		    }
+
+ANONYMOUS FUNCTIONS
+___________________
+
+	• It is a function without a name.
+		
+		Eg. (function () {
+   			//...
+		    });
+
+	• It is not accessible after it's initial creation.
+
+	• If we want to call/access it later we store it in a variable.
+
+		Eg. let show = function() {
+    			console.log('Anonymous function');
+		    };
+
+		    show();                  // 'Anonymous function'
+
+	• ES6 provided Arrow functions which is an even shorter way to write anonymous functions.
+
+		Eg. let show = () => console.log('Anonymous function');
+
+PASS BY VALUE
+_____________
+
+	• In JavaScript, all function arguments are pass by value. This means JS copies the variables into function arguments.
+
+	• Any change made to arguments inside the functions is not reflected outside of it.
+
+	• To achieve change we will need to pass values by reference.
+
+RECURSIVE FUNCTION
+__________________
+
+	• Recursive function is a function that call itself inside it's own body.
+
+	• It always has a BASE CONDITION that will help to stop calling itself.
+
+	• Generally, it is used to break down large problems into smaller parts.
+
+		Eg. function sum(n) {
+  			if (n <= 1) {              // BASE CASE
+    			    return n;
+  			}
+  			return n + sum(n - 1);     // RECURSIVE CASE
+		    }
+
+DEFAULT PARAMETERS
+__________________
+
+	• Default parameters allow us to give a default value to named parameters, they are used if no value or undefined is passed to function as arguments.
+
+		Eg. function say(message='Hi') {
+    			console.log(message);
+		    }
+
+		    say();          // 'Hi'
+		    say('Hello');   // 'Hello'
+
+
+---------------------------------
+SECTION 6) OBJECTS & PROTOTYPES |
+---------------------------------
+
+
+OBJECT METHODS
+______________
+
+	• An Object is a collection of key-value pairs and properties. If value is a function the property becomes a method.
+
+		Eg. let person = {
+    			firstName: 'Mohit',
+    			lastName: 'Gupta',
+    			greet: function () {
+        		    console.log('Hello, World!');
+    			}
+		    };
+
+	• The this value : references the object that calls the method and you can access the current object property inside the function.
+
+		Eg. let person = {
+    			firstName: 'Mohit',
+    			lastName: 'Gupta',
+    			introduce: function () {
+        		    console.log(`Hello, my name is ${this.firstName} ${this.lastName}.`);
+    			}
+		    };
+
+		    person.introduce();
+
+CONSTRUCTOR FUNCTION
+____________________
+
+	• Use constructor function to define a custom type and use the new operator to create multiple objects.
+
+	• A constructor function is just a regular function with following convention : 
+	
+		• Name of constructor function starts with a capital letter.
+	
+		• It should be called with a new operator.
+
+
+			Eg. function Person(firstName, lastName) {
+    				this.firstName = firstName;
+   				this.lastName = lastName;
+			    }
+
+			    let person = new Person('John','Doe');
+
+				 -----------
+				 | SAME AS |
+           			 -----------
+			
+			Eg. let person = {
+    				firstName: 'John',
+    				lastName: 'Doe'
+			    };
+
+	• We can also add functions to JavaScript constructor.
+
+		Eg. function Person(firstName, lastName) {
+    			this.firstName = firstName;
+    			this.lastName = lastName;
+
+    			this.getFullName = function () {
+        		    return this.firstName + " " + this.lastName;
+    			};
+		    }
+
+	• Problem with constructor functions is that when we create multiple objects this.getFullName() gets duplicated, which is not memory efficient.
+
+	• To resolve the problem of function duplication , we can use prototype so that all instances of the custom type share the same methods.
+
+	* constructor function implicitly returns this that is set to the newly created object. If it has return statement, the rules are  :
+
+		• If return is called with an object , the object is returned.
+	
+		• If return is called with value other than object, it is ignored.
+
+	• Technically , we can call the constructor object without using the new keyword, but this in the function will not bind to the variable but rather the global object.
+
+	* To prevent this ES6 introduced the new.target property.
+
+		Eg. function Person(firstName, lastName) {
+    			if (!new.target) {
+        		    throw Error("Cannot be called without the new keyword");
+    			}
+
+    			this.firstName = firstName;
+    			this.lastName = lastName;
+		    }
+
+PROTOTYPE
+_________
+
+	• In JavaScript, Objects can inherit features from one another via prototypes. Every Object has it's own property called prototype.
+
+	• Prototype is also an object, hence it also has a prototype. This creates a prototype chain. 
+
+	• This chain ends when prototype has null for it's own prototype.
+	
+	• If i try to access a property that doesn't exist in an object, the JavaScript engine will search in object's prototype.
+
+	• If not there as well it will check in prototype's prototype until it finds the property or reaches the end of the prototype chain.
+
+		Eg. function Person(name) {
+   		 	this.name = name;
+		    }
+
+		    Person.prototype.greet = function() {
+    			return "Hi, I'm " + this.name + "!";
+		    }
+
+		    let p1 = Person('Mohit');
+		    p1.greet();                // Hi, I'm Mohit!
+
+	• In the example JavaScript Engine creates a new Person Object and links it to the object of Person.prototype.
+
+	• Defining Methods on Individual Objects : If I define draw() method on p2 object then, i will not be able to access it on p1.
+		    
+	• Getting Prototype Linkage : __proto__ is pronounced as dunder proto. It exposes the internal prototype linkage of an object.
+	
+		• It may be deprecated in favor of Object.getPrototypeOf() in the future.
+ 
+		• Therefore, you should never use the __proto__ in your production code.
+
+	• Shadowing : If we have a method with same name in the current object and object's prototype , JavaScript will just execute the method that is inside th e object without looking it up on prototype. This is an example of Shadowing.
+
+
+CONSTRUCTOR AND PROTOTYPE
+_________________________
+
+	• In ES5, we had to write the constructor of an object with all the properties inside. And for the method use the prototype to link the methods. This is constructor/prototype pattern.
+
+	• In ES6, it has been made more easier to use by introdution of class keyword.
+
+		Eg. class Person {
+			constructor(firstName, lastName) {
+			    this.firstName = firstName;
+			    this.lastName = lastName;
+			}
+			getFullName() {
+			    return this.firstName + " " + this.lastName;
+			}
+		    }
+
+		    let p1 = new Person('John', 'Doe');
+		    let p2 = new Person('Jane', 'Doe');
+
+		    console.log(p1.getFullName());
+		    console.log(p2.getFullName());
+
+	• This syntax does the same thing and is much more cleaner and easier to understand.
+
+PROTOTYPAL INHERITANCE 
+______________________
+
+	• In JavaScript if i want to reuse the fuctionality of an object in another, i have to use prototypal inheritance.
+
+	• In prototypal inheritance, an object inherits properties from another object via prototype linkage.
+
+	• Lets say I have a Person Object and a Teacher Object, I want to have inherit all properties and methods of Person in Teacher.
+
+		* I can use the syntax : childObject.__proto__ = parentObject (but this can get deprecated.)
+
+		* Another way is to use .create() : let teacher = Object.create(person);
+
+		* Object.getPrototypeOf() : this function returns the prototype of the object.
+
+WHAT IS THIS IN JAVASCRIPT
+__________________________
+
+	• this refers to the object that calls the function or method currently being used.
+
+	• GLOBAL CONTEXT : In global sense, this references the global object which is window object in the web browser, or global on Node.js
+
+	• FUNCTION CONTEXT : 
+
+		• 1) Simple Function calls : 
+		
+			* non-strict mode : this refers to global object.
+
+			* strict mode : this is undefined.
+
+		• 2) Method Calls : 
+
+			* this refers to the calling object.
+
+		• 3) Constructor Calls : 
+
+			* the constructor function creates an object and sets this to the newly created object.
+
+		• 4) Indirect Calls :
+
+			* Functions are first class citizens. They are instances of Function type. Funtion type has two methods : 
+
+				* call() takes two parameters object and parameter.
+
+				* apply() takes two parameters object and parameters in a array.
+
+	• ARROW FUNCTIONS : 
+
+		* In arrow functions javascript sets the this lexically.
+
+		* Arrow Function don't create their own execution context, but inherit the this from the outer function where the arrow functions are defined.
+
+GLOBALTHIS
+__________
+
+	• ES2020 introduced the globalThis object that provides a standard way to access the global object across enviroment.
+
+	• JavaScript had different global objects in different enviroments.
+
+-----------------------------
+Environment     |  Global   |
+-----------------------------
+Web Browsers    |   this    |
+-----------------------------
+Web Workers     |   self    |
+-----------------------------
+Node.js	        |   global  |
+-----------------------------
+		
+	• To standardize this, globalThis was introduced. It will access the global object depending on enviroment.
+
+OBJECT PROPERTIES 
+_________________
+
+	• JavaScript specifies the characteristics of properties of objects via the internal attributes surrounded by the two pairs of square brackets.
+
+		Eg. [[Enumerable]]
+
+	• Objects have two types of properties : data and accessor properties.
+
+		1) Data Properties : 
+			
+			 • A data property contains a single location for a data value. A data property has four attributes : 
+
+				• [[Configurarable]] : determines if a property can be redefined or removed via delete operator.
+				
+				• [[Enumerable]] : indicates if a property can be returned in the for....in loop.
+
+				• [[Writable]] : specifies that the value of a property can be changed.
+
+				• [[Value]] : contains the actual value of the property.
+
+			• Object.defineProperty() : used to change any attribute of a property. It accepts 3 parameters.
+
+				• An Object.
+
+				• A property name of the object.
+
+				• A property descriptor object that has four properties: configurable, enumerable, writable, and value.
+
+				Eg. 'use strict';
+
+				    let person = {};
+
+				    Object.defineProperty(person, 'ssn', {
+    					configurable: false,
+   			 		value: '012-38-9119'
+				    });
+
+				    delete person.ssn;   // TypeError: Cannot redefine property: ssn
+
+		2) Accessor Properties : 
+
+			• Similar to data properties, accessor properties also have [[Configurable]] and [[Enumerable]] attributes.
+
+			• But the accessor properties have the [[Get]] and [[Set]] attributes instead of [[Value]] and [[Writable]].
+
+			• To define an accessor property, you must use the Object.defineProperty() : 
+
+			• For defining multiple accessor properties, you must use the Object.defineProperties()
+
+			• to get the description of the property we use the Object.getOwnPropertyDescriptor()
+
+				* It takes two parameters first is object and second is propertyname.
+
+FOR...IN LOOP
+_____________
+
+	• It loops over enumerable properties that are keyed by string of object.
+
+	• A property is enumerable when it's internal enumerable flag is set to true.
+
+	• The enumerable flag defaults to true, when a property is created.
+
+		Eg. var person = {
+    			firstName: 'John',
+    			lastName: 'Doe',
+    			ssn: '299-24-2351'
+		    };
+
+		    for(var prop in person) {
+    			console.log(prop + ':' + person[prop]);
+		    }
+
+	• When we loop over properties of an object that inherit's from another object, the for..in statement goes up in the prototype chain and enumerates inherited properties.	
+
+	• If we want to enumerate own properties use hasOwnProperty() method.
+
+	• for...in loops and Array : 
+
+		* it is good practice to not use for in over arrays, especially when the order of the elements is important.
+
+ENUMERABLE PROPERTIES 
+_____________________
+
+	• Enumerable properties are iterated using the for...in loop or Object.keys() method.
+
+	• The enumberable attribute determines whether or not a property is accessible when using for...in or Object.keys().
+
+	• To change the internal enumerable attribute of a property, we use Object.defineProperty().
+
+	• ES6 provides a method propertyIsEnumerable() that determines whether or not a property is enumberable.
+
+OWN PROPERTIES
+______________
+
+	• JavaScript uses prototypal inheritance, therefore a property of an object can be either own or inherited.
+
+	• to check if a property is Own we use hasOwnProperty() method.
+
+FACTORY FUNCTIONS
+_________________
+
+	• If I want to create multiple objects, rather than writing the code for object all over again, we can define a factory function : 
+
+		Eg. function createPerson(firstName, lastName) {
+  			return {
+    			    firstName: firstName,
+    			    lastName: lastName,
+    			    getFullName() {
+      				return firstName + ' ' + lastName;
+    			    },
+  			};
+		    }
+
+	• When a function creates and returns an object it is called a factory function.
+
+	• Object.create() method creates a new object using an existing object as the prototype of the new object.
+	
+		Syntax : Object.create(proto, [propertiesObject])
+
+		Eg. var personActions = {
+  			getFullName() {
+    			    return this.firstName + ' ' + this.lastName;
+  			},
+		    };
+
+		    function createPerson(firstName, lastName) {
+  			let person = Object.create(personActions);
+  			person.firstName = firstName;
+  			person.lastName = lastName;
+  			return person;
+		    }
+
+	• In practice, we rarely use this instead we use classes or constructor/prototype patterns.
+
+OBJECT DESTRUCTING
+__________________
+
+	• ES6 introduced the property destructing syntax, that provides an alternative way to assign properties of an object to variables.
+
+		* Syntax : let { property1: variable1, property2: variable2 } = object;
+
+		Eg. let person = {
+    			firstName: 'John',
+    			lastName: 'Doe'
+		    };
+
+		    let { firstName: fname, lastName: lname } = person;
+
+	• If the variables have the same names as the properties of the object, you can make the code more concise.
+
+	• A function may return an object or null in some situations, when we use the object destructing assignment here, JS will throw error.
+
+	• To avoid this we use the syntax : 
+
+		* let { firstName, lastName } = getPerson() || {};
+
+	• Destructing also works on nested Objects. 
+
+		Eg. let employee = {
+    			id: 1001,
+    			name: {
+        		    firstName: 'John',
+        		    lastName: 'Doe'
+    			}
+		    };
+
+		    let {
+    			name: {
+        		    firstName,
+        		    lastName
+    			}
+		    } = employee;
+
+		    console.log(firstName); // John
+		    console.log(lastName); // Doe
+
+	• It is possible to destruct the object arguments passed into the functions.
+
+OPTIONAL CHAINING OPERATOR
+__________________________
+
+	• The Optional Chaining Operator (?.) is like a shortcut for accessing nested properties in a series of objects.
+
+	• Instead of checking if each step in the chain is empty (null or undefined) we can just use the operator [ ?. ].
+
+		Eg. function getUser(id) {
+
+    			if(id <= 0) {
+        		    return null;
+    			}
+
+    			// get the user from database
+    			// and return null if id does not exist
+    			// ...
+    
+    			// if user was found, return the user
+    			return {
+        		    id: id,
+        		    username: 'admin',
+        		    profile: {
+            			avatar: '/avatar.png',
+            			language: 'English'
+        		    }
+    			}
+		    }
+
+		    // RATHER THAN USING THIS  : 
+
+		    let user = getUser(1);
+		    let profile = user.profile;
+
+		    // WE CAN USE THIS INSTEAD : 
+
+		    let user = getUser(2);
+		    let profile = user ?. profile;
+
+	• We can also stack optional chaining operator.
+
+		Eg. let avatar = user ?. profile ?. avatar;
+
+	• We can also combine [?.] optional chaining with nullish operator [??]		
+
+		Eg. let defaultProfile =  { default: '/default.png', language: 'English'};
+
+		    let user = getUser(2);
+		    let profile = user ?. profile ?? defaultProfile;
+
+		    * If user.profile is null or undefined , [ ?? ] will take the defaultProfile value and set it to profile.
+
+	• Using optional chaining operator with function : 
+
+		• If we call a method that doesn't exist in a funciton it will throw an error.
+		
+		• In such cases we can use the chaining operator with the function that will return undefined.
+
+		Example syntax : let variableName = objectName.methodName?.();
+
+OBJECT LITERAL SYNTAX EXTENSION
+_______________________________
+
+	• Object Proper Initializer shorthand : 
+
+		Eg. function createMachine(name, status) {
+    			return {
+        		    name: name,
+        		    status: status
+    			};
+		    }
+
+	• Computed Property Name : 
+
+		• Before ES6, you could use the square brackets ([]) to enable the computed property names on object.
+
+		Eg. let name = 'machine name';
+		    let machine = {
+    			[name]: 'server',
+    			'machine hours': 10000
+		    };
+
+
+	• Concise Method Syntax : 
+
+		•  let server = {
+    		       name: 'Server',
+    		       restart() {
+        		   console.log("The" + this.name + " is restarting...");
+    		       }
+		   };
+
+---------------------
+SECTION 7) CLASSES  |
+---------------------
+
+	
